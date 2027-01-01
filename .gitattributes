@@ -1,8 +1,0 @@
-* text=auto
-/.gitignore text eol=lf
-/.gitattributes text eol=lf
-README.md text eol=lf
-*.py text eol=lf
-*.json text eol=lf
-# The merge script compares game resources byte for byte with the previous pack.
-outputs/Merge-0.9.16/Source/** -text diff
