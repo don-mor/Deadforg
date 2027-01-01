@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deadforge · Сравнение сборок</title>
+<style>
+:root{color-scheme:dark;--bg:#101317;--ui:#191e24;--line:#343c46;--muted:#a9b5c3;--white:#f5f6f7;--b:#ffb946;--a:#76dfd1;--inside:#10151b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--white);font:15px/1.4 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+.wrap{max-width:1310px;width:94%;margin:auto}
+header{background:#191d22;border-bottom:1px solid var(--line)}
+header .wrap,.row,.tabs,.split,.leg,.examples,.badge{display:flex;align-items:center}
+header .wrap{gap:16px;height:60px}
+header .brand{font-weight:950;letter-spacing:.5px;display:flex;align-items:center;gap:10px;font-size:19px}
+header h1{font-size:19px;margin:0;font-weight:650;line-height:1.15;padding-left:16px;border-left:1px solid #49515d}
+header small{margin-left:auto;color:var(--muted);font:13px Consolas,monospace}
+main.wrap{padding:21px 0 25px}
+button,select{font:inherit;border:1px solid var(--line);border-radius:7px;cursor:pointer;background:var(--ui);color:inherit;transition:background .12s,border-color .12s}
+button:hover,select:hover{border-color:#788999;background-color:#28313b}
+button:focus-visible,select:focus-visible{outline:2px solid #ffda7c;outline-offset:3px}
+button{padding:8px 12px;font-weight:600;white-space:nowrap;line-height:1.3}
+h2,h3,p{margin:0}h2{font-size:19px;line-height:1.3}
+.tabs{gap:8px;display:grid;grid-template-columns:repeat(7,1fr);margin:0 0 18px}
+.tabs button{height:46px;color:#d0d7df;display:flex;gap:10px;justify-content:center;align-items:center}
+.tabs b{font:12px Consolas,monospace;color:#8f9daa}
+.tabs [aria-pressed=true]{color:#1d170c;background:var(--b);border-color:var(--b)}
+.tabs [aria-pressed=true] b{color:#71440b}
+.main{display:grid;grid-template-columns:minmax(475px,.97fr) minmax(490px,1.15fr);gap:18px;align-items:start}
+.panel{display:block;background:var(--ui);border:1px solid var(--line);border-radius:13px;padding:20px;min-width:0}
+.left,.right{min-width:0;display:grid;gap:16px}
+.scene{padding:0;overflow:hidden}
+.image{display:block;position:relative;background:#0a0c11;border:none;border-radius:0;width:100%;padding:0}
+.image img{width:100%;aspect-ratio:16/9;display:block;object-fit:contain}
+.image span{position:absolute;right:13px;top:13px;opacity:0;background:#111b;padding:6px;border-radius:6px}
+.image:hover span,.image:focus-visible span{opacity:1}
+.scene figcaption{padding:14px 18px 17px}
+.scene p{color:#ced6e0;line-height:1.45;font-size:14px}
+.scene h2{margin-bottom:5px;font-size:17px}
+.scene .sub{color:var(--muted);font-size:13px;font-weight:400;margin-left:10px}
+.row{justify-content:space-between;gap:12px}
+.sub,footer,small{color:var(--muted)}
+.examples{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:13px 0 14px}
+.examples button{background:var(--inside);font-size:14px;font-weight:500;min-width:0}
+.examples button:hover,.examples button.on{border-color:#be9651;color:var(--b)}
+.examples button.on{background:#30281e}
+.link{padding:4px 0;color:var(--muted);font-size:13px;border:0;background:none}
+.link:hover{color:white;background:none}
+.badge{justify-content:center;border-radius:5px;padding:2px 8px;display:inline-flex;font-weight:700}
+.a{color:var(--a)}.b{color:var(--b)}
+.badge.a{color:#0e2926;background:var(--a)}.badge.b{color:#2e1d06;background:var(--b)}
+.kits{display:grid;grid-template-columns:86px repeat(2,minmax(0,1fr));gap:7px 10px;align-items:center;font-size:14px}
+.kits .col{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;padding:2px}
+.kits label{color:#c4cbd5}
+select{appearance:none;min-width:0;width:100%;background:var(--inside) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1L6 6L11 1' stroke='%23a2adbc' stroke-width='1.5'/%3E%3C/svg%3E") right 10px center /11px 8px no-repeat;padding:8px 25px 8px 10px;text-overflow:ellipsis}
+select.diff{border-color:#8c6b37}
+select:hover{background-color:#242b33}
+.note{padding-top:13px;color:var(--muted);font-size:13px;line-height:1.5}
+.plot{padding-bottom:13px}
+.plot .row .sub{font-size:13px}
+.split{gap:23px;margin-top:12px;flex-wrap:wrap}
+.split div{display:flex;align-items:center;gap:10px}
+.split strong{font-size:31px;font-weight:640;letter-spacing:-.7px;line-height:1.15}
+#change{margin-left:auto;font-size:14px;font-weight:600;background:#242d37;border:1px solid #384451;border-radius:8px;padding:7px 12px}
+svg#chart{width:100%;display:block;overflow:visible;margin:7px 0 0;font:13px "Segoe UI",sans-serif;user-select:none;touch-action:pan-y}
+.axis{fill:var(--muted)}.rule{stroke:#37414b;stroke-width:1}
+.leg{gap:7px;color:var(--muted);font-size:13px;margin:0 0 0 14px}
+.leg i{display:inline-block;width:25px;border-top:2px solid var(--b);margin-left:7px}
+.leg i:first-child{border-top:2px dashed var(--a)}
+.leg span{margin-left:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+td,th{text-align:right;font-weight:500;padding:6px 0;border-bottom:1px solid #303842}
+td:nth-child(1),th:nth-child(1){text-align:left;color:#c4ceda;width:41%}
+th{font-size:13px}
+td:nth-child(2){color:var(--a)}td:nth-child(3){color:var(--b)}
+td:last-child,th:last-child{width:21%;color:var(--muted)}
+td:last-child.better{color:var(--a)}td:last-child.less{color:#ffa18f}
+tr:last-child td{border-bottom:0}
+footer{padding:15px 3px 4px;line-height:1.6;font-size:13px}
+dialog{background:var(--ui);padding:0;border:1px solid var(--line);border-radius:9px;max-width:95vw;max-height:96vh;overflow:hidden}
+dialog::backdrop{background:#030507de}
+dialog img{max-width:92vw;max-height:92vh;display:block}
+dialog button{position:absolute;right:12px;top:12px;background:#1a222fdf}
+@media(min-width:1650px){.wrap{max-width:1470px}.panel:not(.scene){padding:23px}td{padding:8px 0;font-size:15px}.kits{gap:10px 12px;font-size:15px}select{padding:10px 25px 10px 12px}}
+@media(max-width:1090px){.wrap{width:96%}.main{grid-template-columns:1fr 1.1fr;gap:12px}.panel:not(.scene){padding:14px}.tabs b,.leg span{display:none}.kits{grid-template-columns:76px repeat(2,minmax(0,1fr));gap:7px;font-size:13px}.examples{gap:5px}.examples button{font-size:13px;padding:8px 3px}td{font-size:13px}.split{gap:12px}.split strong{font-size:25px}.tabs button{padding:8px}}
+@media(max-width:890px){.wrap{max-width:680px;width:93%}.main{display:flex;flex-direction:column;gap:14px}.left,.right{display:contents}.panel{width:100%}.scene{order:5}.kits{grid-template-columns:86px repeat(2,minmax(0,1fr));font-size:14px}header h1{font-size:16px}.tabs{grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}.tabs button{height:38px;font-size:14px}.tabs button:last-child{grid-column:span 2}main.wrap{padding-top:13px}.plot .row .sub{display:none}header small{font-size:11px}}
+@media(max-width:540px){header small,.scene .sub,.kits .col span:last-child{display:none}header .brand{font-size:15px;gap:6px}header .wrap{gap:10px;height:51px}header h1{padding-left:10px;font-size:14px}.panel:not(.scene){padding:13px}.tabs button,.examples button{font-size:12px;padding:7px 0}.tabs{grid-template-columns:repeat(3,1fr)}.tabs button:last-child{grid-column:1/-1}.kits{grid-template-columns:67px repeat(2,minmax(0,1fr));gap:6px 5px;font-size:12px}.kits select{background-position:right 6px center;background-size:8px auto;padding:9px 16px 9px 6px}.row h2{font-size:17px}.link{font-size:12px}.split strong{font-size:22px}.split{gap:12px}.split div{gap:6px}#change{font-size:12px;padding:5px 8px}.leg{margin-left:0}td,th{font-size:12px}td:nth-child(1),th:nth-child(1){width:34%}.note{font-size:12px}svg#chart{font-size:16px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand"><svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"><path fill="#ffb946" d="M1 8 15 1 29 8 15 15ZM1 15 5 13 15 18 25 13 29 15 15 22ZM1 22 5 20 15 25 25 20 29 22 15 29Z"/></svg>DEADFORGE</div><h1>Сравнение сборок</h1><small>0.9.16+mir.2</small></div></header>
+<main class="wrap">
+<nav class="tabs" aria-label="Боеприпас обеих коробок" id="ammo"></nav>
+<div class="main">
+<div class="left">
+<section class="panel">
+<div class="row"><h2>Что сравнить</h2><button class="link" id="copy" title="Перенести детали первой сборки во вторую">Скопировать A в B</button></div>
+<div class="examples" id="examples" aria-label="Примеры с заменой одной детали"></div>
+<div class="kits" id="kits"><span></span><div class="col"><span class="badge a">A</span><span>Первая</span></div><div class="col"><span class="badge b">B</span><span>Вторая</span></div></div>
+<p class="note" id="help">Боеприпас задаёт коробка. У каждого оружия есть рукоятка. Если убрать магазин, останется один патрон.</p>
+</section>
+<figure class="panel scene" style="margin:0">
+<button class="image" id="show" aria-label="Увеличить кадр с Перекрёстка"><img id="frame" alt=""><span>Развернуть ↗</span></button>
+<figcaption><h2><span id="feature"></span><span class="sub" id="place"></span></h2><p id="description"></p></figcaption>
+</figure>
+</div>
+<div class="right">
+<section class="panel plot">
+<div class="row"><h2>Подброс камеры</h2><span class="sub">Первый выстрел от бедра</span></div>
+<div class="split" aria-live="polite">
+<div><span class="badge a">A</span><strong id="valA" class="a"></strong></div>
+<div><span class="badge b">B</span><strong id="valB" class="b"></strong></div>
+<div id="change"></div>
+</div>
+<svg id="chart" role="img" aria-label="Угол подброса по времени в секундах" viewBox="0 0 612 199"></svg>
+<div class="leg"><i></i>A<i></i>B<span>Время после выстрела, с</span></div>
+</section>
+<section class="panel">
+<h2>Характеристики</h2>
+<table aria-label="Характеристики двух сборок">
+<thead><tr><th>Показатель</th><th class="a">A</th><th class="b">B</th><th>Разница</th></tr></thead>
+<tbody id="metrics"></tbody>
+</table>
+<p class="note">Урон за выстрел суммирует все дробины. Урон в секунду учитывает перезарядку. Урон по соседним целям и остаточный урон кислоты не учтены. Интервал показан внутри очереди или с учётом перезарядки при стрельбе без магазина.</p>
+</section>
+</div>
+</div>
+<footer>В основе сравнения 3 528 игровых сборок. Все детали обычной редкости с качеством 50, без заточки, прицела, насадки, брелока и улучшений. На кадрах с «Перекрёстка» показан один пример для каждого боеприпаса. Изменения на этой странице не влияют на сохранения.</footer>
+</main>
+<dialog id="zoom"><img id="large" alt="Пример из игры"><button id="close">Закрыть</button></dialog>
+
+<script>
+'use strict';
+const rows=__MEASUREMENTS__,pics=__FRAMES__;
+const $=id=>document.getElementById(id);
+const types={
+ SLUG:['Пуля','АК','Резкий подброс с небольшим наклоном. С магазином АК стреляет очередями по три, М4 и дизельпанк стреляют одиночными.'],
+ SHOT:['Дробь','М4','Восемь дробин расходятся веером. После резкого толчка рука сдвигает цевьё и возвращается на место.'],
+ DART:['Стрела','АК','Стрела летит по дуге и пробивает первую цель. Короткий толчок сменяется лёгким колебанием.'],
+ STUN:['Электрошок','Дизельпанк','Разряд оглушает цель и может перескочить ещё на двух зомби. Оружие коротко дёргается в сторону.'],
+ PLASMA:['Плазма','М4','Сгусток летит медленнее стрелы и взрывается при попадании. Подброс нарастает с небольшой задержкой.'],
+ ACID:['Кислота','М4','Кислота разбрызгивается и продолжает наносить урон. После каждого выстрела корпус слегка раскачивается.'],
+ LASER:['Лазер','АК','Луч попадает мгновенно. При непрерывной стрельбе заметны небольшая вибрация и плавный подъём.']
+};
+const labels=['Коробка','Ствол','Рукоятка','Приклад','Магазин'];
+const slots=[
+ {AK:'АК',M4:'М4',DP:'Дизельпанк'},
+ {straight_barrel:'Нарезной',scatter_barrel:'Короткий',piercer:'Прецизионный',bolt_rail:'С направляющей',laser_lens:'Облегчённый',plasma_coil:'Ребристый',rocket_tube:'Тяжёлый'},
+ {grip_pad:'Цепкая',quick_grip:'Лёгкая'},
+ {'':'Без приклада',stock_pad:'Плечевой упор',brace:'Рамочный'},
+ {box_mag:'Коробчатый',cell:'Энергоячейка',drum_mag:'Барабанный','':'Без магазина'}
+];
+const demos=[['Приклад',3,'','stock_pad'],['Рукоятка',2,'quick_grip','grip_pad'],['Ствол',1,'scatter_barrel','rocket_tube'],['Коробка',0,'DP','M4']];
+const specs=[
+ [0,'Урон за выстрел',1,1],[1,'Урон в секунду',1,1],[3,'Уход вбок, °',3,-1],[4,'Возврат, с',2,-1],[10,'Разброс, °',2,-1],
+ [11,'Прицеливание, с',2,-1],[9,'Дальность, м',1,1],[5,'Боезапас',0,1],[6,'Перезарядка, с',2,-1],[7,'Интервал, с',3,-1]
+];
+const modes={auto:'Авто',burst:'По три',semi:'Одиночный'};
+const el=(tag,style,text)=>{const a=document.createElement(tag);if(style)a.className=style;if(text!=null)a.textContent=text;return a};
+const fixed=(n,k)=>Number(n).toFixed(k).replace('.',',');
+const signed=(n,k)=>n===0?'—':(n>0?'+':'−')+fixed(Math.abs(n),k);
+const panels={A:[],B:[]};
+let ammo='SHOT';
+function values(side){
+ const parts=panels[side].map(x=>x.value);
+ parts[0]+='-REC-'+ammo;
+ return rows[parts.join('|')];
+}
+function chooseAmmo(id){
+ ammo=id;
+ for(const btn of $('ammo').children)btn.setAttribute('aria-pressed',String(btn.dataset.ammo===id));
+ $('frame').src=pics[id];
+ $('frame').alt='Кадр из игры. '+types[id][1]+' · '+types[id][0];
+ $('feature').textContent=types[id][1]+' · '+types[id][0];
+ $('place').textContent='Кадр с «Перекрёстка»';
+ $('description').textContent=types[id][2];
+ paint();
+}
+function compare(d){
+ const opt=demos[d];
+ panels.A.forEach((v,i)=>{if(opt&&opt[1]===i){v.value=opt[2];panels.B[i].value=opt[3]}else panels.B[i].value=v.value});
+ paint();
+}
+function plot(a,b){
+ const w=548,h=153,x0=43,y0=15,y1=y0+h;
+ const peak=Math.max(a[2],b[2]), step=peak>6?1:peak>2?.5:peak>1?.25:.1;
+ const top=Math.max(step,Math.ceil(peak*1.04/step)*step);
+ const x=t=>x0+t/1.25*w,y=v=>y1-v*h/top;
+ let html='';
+ for(let i=0;i<6;i++){
+   const v=i/4;
+   html+='<text x="'+x(v)+'" y="190" text-anchor="middle" class="axis">'+fixed(v,2).replace(',00','')+'</text><path d="M'+x(v)+' '+y0+'V'+y1+'" class="rule"/>';
+ }
+ for(let i=0;i<=3;i++){
+   const v=top*i/3;
+   html+='<text x="35" y="'+(y(v)+4)+'" text-anchor="end" class="axis">'+(v?fixed(v,top<1.6?2:1).replace(/,0+$/,''):'0')+'°</text><path d="M'+x0+' '+y(v)+'H'+(x0+w)+'" class="rule"/>';
+ }
+ for(const [spec,color,dash] of [[b,'#ffb946',''],[a,'#76dfd1','7 5']]){
+   const wave=spec[12],points=[x0+','+y1,...wave.map((u,i)=>x((i+1)/80).toFixed(2)+','+y(u/1000).toFixed(2))];
+   const peakAt=(wave.indexOf(Math.max(...wave))+1)/80;
+   html+='<polyline fill="none" stroke="'+color+'" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="'+dash+'" points="'+points.join(' ')+'"/>';
+   html+='<circle cx="'+x(peakAt)+'" cy="'+y(spec[2])+'" r="4" fill="'+color+'" stroke="#191e24" stroke-width="1.8"/>';
+ }
+ $('chart').innerHTML=html;
+}
+function paint(){
+ const a=values('A'),b=values('B');
+ const different=[];
+ panels.B.forEach((v,i)=>{const flag=v.value!==panels.A[i].value;if(flag)different.push(i);v.classList.toggle('diff',flag)});
+ demos.forEach(([title,k,left,right],i)=>{
+   const match=different.length===1&&different[0]===k&&panels.A[k].value===left&&panels.B[k].value===right;
+   const node=$('examples').children[i];
+   node.classList.toggle('on',match);node.setAttribute('aria-pressed',String(match));
+ });
+ $('valA').textContent=fixed(a[2],2)+'°';$('valB').textContent=fixed(b[2],2)+'°';
+ const pct=(b[2]/a[2]-1)*100;
+ $('change').textContent=Math.abs(pct)<.005?'Одинаково':'B '+signed(pct,1)+' %';
+ plot(a,b);
+ $('metrics').replaceChildren();
+ const mode=el('tr');
+ const text=x=>x[5]===1?'По одному':modes[x[8]];
+ for(const title of ['Режим',text(a),text(b),'—'])mode.append(el('td',null,title));
+ $('metrics').append(mode);
+ for(const [i,title,k,sign] of specs){
+   const tr=el('tr'),diff=Number((b[i].toFixed(k)-a[i].toFixed(k)).toFixed(k));
+   tr.append(el('td',null,title),el('td',null,fixed(a[i],k)),el('td',null,fixed(b[i],k)),el('td',diff*sign>0?'better':diff?'less':'',signed(diff,k)));
+   $('metrics').append(tr);
+ }
+}
+Object.entries(types).forEach(([key,parts],i)=>{
+ const btn=el('button');btn.dataset.ammo=key;btn.append(el('b',null,'0'+(i+1)),parts[0]);btn.onclick=()=>chooseAmmo(key);$('ammo').append(btn);
+});
+demos.forEach(([title],i)=>{const btn=el('button',null,title);btn.onclick=()=>compare(i);$('examples').append(btn)});
+slots.forEach((entries,i)=>{
+ const label=el('label',null,labels[i]);label.htmlFor='A'+i;$('kits').append(label);
+ for(const side in panels){
+   const sel=el('select');sel.id=side+i;sel.setAttribute('aria-label',labels[i]+' '+side);
+   for(const [key,val] of Object.entries(entries))sel.add(new Option(val,key));
+   sel.onchange=paint;panels[side].push(sel);$('kits').append(sel);
+ }
+});
+$('show').onclick=()=>{$('large').src=pics[ammo];$('zoom').showModal()};
+$('zoom').onclick=()=>$('zoom').close();
+$('close').onclick=()=>$('zoom').close();
+$('copy').onclick=()=>compare(-1);
+chooseAmmo('SHOT');compare(0);
+</script>
+</body></html>
