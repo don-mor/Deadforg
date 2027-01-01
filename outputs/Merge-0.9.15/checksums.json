@@ -1,0 +1,11 @@
+{
+  "contents": {
+    "Deadforge.exe": "582330ed96d4981bc408e6db5cf2c46033c5e46c43254f229a6ab1ee1711f9eb",
+    "Deadforge.pck": "b5bb8ca50136de63258cc9246828ecbfb5815aedba0a0f33d354389aff08db81",
+    "contacts/contacts.dll": "db11a845f1429428e77d0f43b25d931acbfd2e73308dd1cd57036738eacb9c09",
+    "contacts/contacts.gdextension": "56f60c718d21867a346e95a689652d336bf226be70b484630643da813e04dfec"
+  },
+  "package": "Deadforge-0.9.15+mir.1-windows-x86_64.zip",
+  "version": "0.9.15+mir.1",
+  "zip": "5802677d1743d446808c750564f1f696a6bc1b4a6e36cb06e55b89e9923f37d9"
+}
